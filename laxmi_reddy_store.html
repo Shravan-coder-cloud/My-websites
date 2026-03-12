@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laxmi Reddy General Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #F4831F;
+      --deep-green: #1B6B2F;
+      --light-green: #3DAA55;
+      --cream: #FFF8ED;
+      --gold: #E8A020;
+      --red: #C0392B;
+      --text-dark: #1A1A1A;
+      --text-mid: #4A4A4A;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--deep-green) 0%, #154d24 100%);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    .header-top {
+      background: var(--saffron);
+      text-align: center;
+      padding: 6px 20px;
+      font-size: 13px;
+      font-family: 'Hind', sans-serif;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .header-top a { color: #fff; text-decoration: none; font-weight: 600; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 54px; height: 54px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1 {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 22px;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .logo-text p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 20px;
+      transition: all 0.25s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    .cta-call {
+      background: var(--saffron);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Hind', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .cta-call:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(244,131,31,0.5);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #fffbf2 0%, #fff3d4 40%, #e8f5ec 100%);
+      padding: 70px 40px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(244,131,31,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(27,107,47,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--deep-green);
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .hero-text h2 span {
+      color: var(--saffron);
+    }
+
+    .hero-text p {
+      font-size: 17px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 460px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--saffron);
+      color: #fff;
+      padding: 13px 30px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 4px 16px rgba(244,131,31,0.4);
+      font-family: 'Hind', sans-serif;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(244,131,31,0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--deep-green);
+      border: 2px solid var(--deep-green);
+      padding: 13px 30px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      font-family: 'Hind', sans-serif;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background: var(--deep-green);
+      color: #fff;
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .hero-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+      animation: floatUp 0.6s ease both;
+    }
+
+    .hero-card:hover { transform: translateY(-6px); }
+    .hero-card:nth-child(1) { animation-delay: 0.1s; }
+    .hero-card:nth-child(2) { animation-delay: 0.2s; margin-top: 24px; }
+    .hero-card:nth-child(3) { animation-delay: 0.3s; margin-top: -24px; }
+    .hero-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card .emoji { font-size: 42px; margin-bottom: 10px; display: block; }
+    .hero-card h4 { font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .hero-card p { font-size: 12px; color: var(--text-mid); margin-top: 4px; }
+
+    /* ── SECTION HEADING ── */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-heading h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-heading h3 span { color: var(--saffron); }
+
+    .section-heading p {
+      color: var(--text-mid);
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--light-green));
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 70px 40px;
+      background: #fff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 30px 22px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--saffron), var(--light-green));
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 0;
+    }
+
+    .feature-card:hover::before { opacity: 0.07; }
+    .feature-card:hover { border-color: var(--saffron); transform: translateY(-4px); }
+
+    .feature-card * { position: relative; z-index: 1; }
+
+    .feature-icon {
+      font-size: 38px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .feature-card h4 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+    /* ── CATEGORIES ── */
+    .categories {
+      padding: 70px 40px;
+      background: linear-gradient(135deg, #f0faf2 0%, #fff8ed 100%);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 18px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .cat-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px 14px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .cat-card .cat-emoji { font-size: 36px; display: block; margin-bottom: 10px; }
+    .cat-card span { font-size: 14px; font-weight: 600; color: var(--text-dark); font-family: 'Baloo 2', cursive; }
+
+    /* ── PRODUCTS ── */
+    .products {
+      padding: 70px 40px;
+      background: #fff;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 20px;
+      transition: all 0.3s;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.1);
+    }
+
+    .product-emoji {
+      font-size: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 80px;
+      background: #fff;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .product-card h5 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-card .tag {
+      display: inline-block;
+      background: #e8f5ec;
+      color: var(--deep-green);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    /* ── CONTACT / CTA ── */
+    .contact {
+      padding: 70px 40px;
+      background: linear-gradient(135deg, var(--deep-green) 0%, #0f4019 100%);
+      color: #fff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: '🛒';
+      position: absolute;
+      font-size: 200px;
+      opacity: 0.05;
+      top: -30px; right: -30px;
+    }
+
+    .contact h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .contact p {
+      font-size: 17px;
+      opacity: 0.85;
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .contact-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 18px 30px;
+      margin: 8px;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .contact-card:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-3px);
+    }
+
+    .contact-card .icon { font-size: 28px; }
+
+    .contact-card .info { text-align: left; }
+    .contact-card .info small { font-size: 12px; opacity: 0.7; display: block; }
+    .contact-card .info strong { font-size: 18px; font-family: 'Baloo 2', cursive; }
+
+    .contact-cards { margin-top: 10px; }
+
+    /* ── HOURS ── */
+    .hours {
+      padding: 60px 40px;
+      background: #fffbf2;
+      text-align: center;
+    }
+
+    .hours-box {
+      display: inline-block;
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 50px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+      border: 2px solid #f0e8d8;
+    }
+
+    .hours-box h4 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--deep-green);
+      margin-bottom: 18px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 50px;
+      font-size: 15px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e8ddd0;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row .day { font-weight: 600; color: var(--text-mid); }
+    .hours-row .time { color: var(--deep-green); font-weight: 700; }
+    .open-badge {
+      display: inline-block;
+      background: #e8f5ec;
+      color: var(--deep-green);
+      padding: 4px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 14px;
+    }
+
+    footer strong { color: var(--saffron); }
+
+    /* ── FLOAT BUTTON ── */
+    .float-call {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: var(--saffron);
+      color: #fff;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(244,131,31,0.55);
+      z-index: 999;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(244,131,31,0.55); }
+      50% { box-shadow: 0 6px 36px rgba(244,131,31,0.85); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .hero { grid-template-columns: 1fr; padding: 50px 20px 40px; gap: 30px; }
+      .hero-visual { grid-template-columns: 1fr 1fr; }
+      .hero-card:nth-child(2), .hero-card:nth-child(3) { margin-top: 0; }
+      .features, .categories, .products, .contact, .hours { padding: 50px 20px; }
+      .hours-box { padding: 24px 28px; }
+      .hours-row { gap: 24px; }
+      .contact-card { width: 100%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Call Button -->
+<a href="tel:9880861057" class="float-call" title="Call Now">📞</a>
+
+<!-- Header -->
+<header>
+  <div class="header-top">
+    📍 Your Trusted Neighbourhood Store &nbsp;|&nbsp; 📞 <a href="tel:9880861057">9880861057</a>
+  </div>
+  <nav>
+    <div class="logo-area">
+      <div class="logo-icon">🏪</div>
+      <div class="logo-text">
+        <h1>Laxmi Reddy General Store</h1>
+        <p>Fresh &bull; Quality &bull; Everyday Essentials</p>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#hours">Timings</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:9880861057"><button class="cta-call">📞 Call Now</button></a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-badge">🌟 Your Neighbourhood Store</span>
+    <h2>Fresh Groceries &<br/><span>Farm Vegetables</span><br/>Delivered Fresh</h2>
+    <p>Everything your family needs — from fresh seasonal vegetables to daily pantry essentials — all under one roof at the best prices.</p>
+    <div class="hero-buttons">
+      <a href="tel:9880861057" class="btn-primary">📞 Order by Call</a>
+      <a href="#products" class="btn-secondary">View Products</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <span class="emoji">🥬</span>
+      <h4>Fresh Veggies</h4>
+      <p>Daily fresh stock</p>
+    </div>
+    <div class="hero-card">
+      <span class="emoji">🛒</span>
+      <h4>Groceries</h4>
+      <p>All daily needs</p>
+    </div>
+    <div class="hero-card">
+      <span class="emoji">💰</span>
+      <h4>Best Prices</h4>
+      <p>Affordable & fair</p>
+    </div>
+    <div class="hero-card">
+      <span class="emoji">⚡</span>
+      <h4>Quick Service</h4>
+      <p>In & out fast</p>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="section-heading">
+    <h3>Why Shop at <span>Laxmi Reddy</span>?</h3>
+    <p>We've been serving our community with fresh produce and quality goods</p>
+    <div class="divider"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🌿</span>
+      <h4>Always Fresh</h4>
+      <p>Vegetables sourced fresh daily to ensure maximum freshness and nutrition for your family.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🏷️</span>
+      <h4>Fair Prices</h4>
+      <p>Honest and competitive pricing on all products. No hidden charges, ever.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🤝</span>
+      <h4>Trusted by Locals</h4>
+      <p>Your neighbourhood favourite store, known for quality and honest service.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📦</span>
+      <h4>Wide Variety</h4>
+      <p>From spices and grains to fresh vegetables — we stock everything you need.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">😊</span>
+      <h4>Friendly Service</h4>
+      <p>Warm and personal service that makes you feel at home every visit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories" id="categories">
+  <div class="section-heading">
+    <h3>What We <span>Sell</span></h3>
+    <p>Browse through our wide range of fresh and grocery items</p>
+    <div class="divider"></div>
+  </div>
+  <div class="categories-grid">
+    <a href="#products" class="cat-card"><span class="cat-emoji">🍅</span><span>Vegetables</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🍌</span><span>Fruits</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🌾</span><span>Rice & Grains</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🧅</span><span>Onion & Garlic</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🥛</span><span>Dairy</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🫒</span><span>Cooking Oils</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🌶️</span><span>Spices</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🍬</span><span>Snacks</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🧴</span><span>Home Care</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🫘</span><span>Dal & Pulses</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🧂</span><span>Salt & Sugar</span></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🍫</span><span>Beverages</span></a>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="section-heading">
+    <h3>Popular <span>Products</span></h3>
+    <p>Some of our most loved and daily essentials</p>
+    <div class="divider"></div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-emoji">🍅</div>
+      <h5>Tomatoes</h5>
+      <p style="font-size:13px;color:#666;">Farm fresh, juicy tomatoes</p>
+      <span class="tag">Vegetables</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🥦</div>
+      <h5>Leafy Greens</h5>
+      <p style="font-size:13px;color:#666;">Spinach, methi, coriander</p>
+      <span class="tag">Vegetables</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🧅</div>
+      <h5>Onion & Garlic</h5>
+      <p style="font-size:13px;color:#666;">Fresh and aromatic</p>
+      <span class="tag">Vegetables</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🌾</div>
+      <h5>Basmati Rice</h5>
+      <p style="font-size:13px;color:#666;">Premium quality rice</p>
+      <span class="tag">Grains</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🫘</div>
+      <h5>Dal & Pulses</h5>
+      <p style="font-size:13px;color:#666;">Toor, Chana, Moong & more</p>
+      <span class="tag">Grains</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🫒</div>
+      <h5>Cooking Oils</h5>
+      <p style="font-size:13px;color:#666;">Sunflower, groundnut, coconut</p>
+      <span class="tag">Essentials</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🌶️</div>
+      <h5>Spices & Masala</h5>
+      <p style="font-size:13px;color:#666;">All whole and ground spices</p>
+      <span class="tag">Spices</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🥛</div>
+      <h5>Dairy Products</h5>
+      <p style="font-size:13px;color:#666;">Milk, curd, paneer, butter</p>
+      <span class="tag">Dairy</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🍫</div>
+      <h5>Snacks & Biscuits</h5>
+      <p style="font-size:13px;color:#666;">Namkeen, biscuits, chips</p>
+      <span class="tag">Snacks</span>
+    </div>
+    <div class="product-card">
+      <div class="product-emoji">🧴</div>
+      <h5>Home Essentials</h5>
+      <p style="font-size:13px;color:#666;">Soaps, detergent, shampoo</p>
+      <span class="tag">Home Care</span>
+    </div>
+  </div>
+</section>
+
+<!-- Store Hours -->
+<section class="hours" id="hours">
+  <div class="section-heading">
+    <h3>Store <span>Timings</span></h3>
+    <p>Come visit us — we're open 7 days a week!</p>
+    <div class="divider"></div>
+  </div>
+  <div class="hours-box">
+    <span class="open-badge">✅ OPEN TODAY</span>
+    <h4>🕐 Working Hours</h4>
+    <div class="hours-row">
+      <span class="day">Monday – Friday</span>
+      <span class="time">7:00 AM – 9:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="day">Saturday</span>
+      <span class="time">7:00 AM – 9:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="day">Sunday</span>
+      <span class="time">8:00 AM – 8:00 PM</span>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <h3>📞 Get In Touch</h3>
+  <p>Call us to check availability, place an order, or ask about any product. We're happy to help!</p>
+  <div class="contact-cards">
+    <a href="tel:9880861057" class="contact-card">
+      <span class="icon">📱</span>
+      <div class="info">
+        <small>Call / WhatsApp</small>
+        <strong>9880861057</strong>
+      </div>
+    </a>
+    <a href="https://wa.me/919880861057" target="_blank" class="contact-card">
+      <span class="icon">💬</span>
+      <div class="info">
+        <small>WhatsApp Us</small>
+        <strong>Send a Message</strong>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 <strong>Laxmi Reddy General Store</strong> &nbsp;|&nbsp; Fresh Groceries & Vegetables &nbsp;|&nbsp; 📞 9880861057</p>
+  <p style="margin-top:6px;font-size:12px;opacity:0.5;">Made with ❤️ for our valued customers</p>
+</footer>
+
+</body>
+</html>
